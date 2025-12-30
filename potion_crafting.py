@@ -44,6 +44,18 @@ def find_coordinates():
     print(f"START_BUTTON_X = {start_x}")
     print(f"START_BUTTON_Y = {start_y}")
 
+def game_click(x, y):
+    """
+    Performs a more robust click for games.
+    Moves to position, waits, presses down, waits, and releases.
+    """
+    pyautogui.moveTo(x, y, duration=0.2) # Move smoothly over 0.2 seconds
+    time.sleep(0.1)
+    pyautogui.mouseDown()
+    time.sleep(0.1) # Hold the click for a bit
+    pyautogui.mouseUp()
+    time.sleep(0.1)
+
 def craft_potions():
     print("--- Potion Crafting Script Started ---")
     print(f"Will craft {BATCHES_TO_CRAFT} batches.")
@@ -59,12 +71,12 @@ def craft_potions():
             
             # 1. Click "Register tools and materials"
             print("Clicking 'Register tools and materials'...")
-            pyautogui.click(REGISTER_BUTTON_X, REGISTER_BUTTON_Y)
+            game_click(REGISTER_BUTTON_X, REGISTER_BUTTON_Y)
             time.sleep(CLICK_DELAY)
             
             # 2. Click "Start"
             print("Clicking 'Start'...")
-            pyautogui.click(START_BUTTON_X, START_BUTTON_Y)
+            game_click(START_BUTTON_X, START_BUTTON_Y)
             
             # 3. Wait for crafting to finish
             print(f"Waiting {CRAFTING_DURATION} seconds for crafting...")
