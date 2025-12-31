@@ -1,6 +1,9 @@
 import pyautogui
 import time
 import sys
+from pynput.mouse import Button, Controller
+
+mouse = Controller()
 
 # --- Configuration ---
 # Set these coordinates based on your screen resolution and window position.
@@ -46,14 +49,18 @@ def find_coordinates():
 
 def game_click(x, y):
     """
-    Performs a more robust click for games.
-    Moves to position, waits, presses down, waits, and releases.
+    Performs a more robust click for games using pynput.
     """
-    pyautogui.moveTo(x, y, duration=0.2) # Move smoothly over 0.2 seconds
+    # Move with pyautogui (better coordinate handling)
+    pyautogui.moveTo(x, y, duration=0.2)
     time.sleep(0.1)
-    pyautogui.mouseDown()
-    time.sleep(0.1) # Hold the click for a bit
-    pyautogui.mouseUp()
+    
+    # Click with pynput (often bypasses game blocks)
+    mouse.position = (x, y)
+    time.sleep(0.1)
+    mouse.press(Button.left)
+    time.sleep(0.2) # Hold longer
+    mouse.release(Button.left)
     time.sleep(0.1)
 
 def craft_potions():
