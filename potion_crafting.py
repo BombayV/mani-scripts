@@ -4,6 +4,8 @@ import sys
 from pynput.mouse import Button, Controller
 
 mouse = Controller()
+# Disable fail-safe to prevent script from crashing if mouse hits corner
+pyautogui.FAILSAFE = False
 
 # --- Configuration ---
 # Set these coordinates based on your screen resolution and window position.
@@ -51,13 +53,19 @@ def game_click(x, y):
     """
     Performs a more robust click for games using pynput.
     """
-    # Move with pyautogui (better coordinate handling)
-    pyautogui.moveTo(x, y, duration=0.2)
-    time.sleep(0.1)
+    print(f"Attempting to click at {x}, {y}")
     
-    # Click with pynput (often bypasses game blocks)
+    # Try to move with pynput (teleport)
     mouse.position = (x, y)
     time.sleep(0.1)
+    
+    # Double check position and force it again if needed
+    if mouse.position != (x, y):
+        print("Re-adjusting position...")
+        mouse.position = (x, y)
+        time.sleep(0.1)
+
+    # Click with pynput
     mouse.press(Button.left)
     time.sleep(0.2) # Hold longer
     mouse.release(Button.left)
