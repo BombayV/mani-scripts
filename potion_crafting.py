@@ -51,23 +51,26 @@ def find_coordinates():
 
 def game_click(x, y):
     """
-    Performs a more robust click for games using pynput.
+    Performs a more robust click for games.
+    Combines pyautogui for movement (smooth) and pynput for clicking (low-level).
     """
-    print(f"Attempting to click at {x}, {y}")
+    print(f"Moving to {x}, {y}...")
     
-    # Try to move with pynput (teleport)
-    mouse.position = (x, y)
+    # 1. Move mouse smoothly (Games often ignore instant teleports)
+    # duration=0.5 makes it take half a second to move there.
+    pyautogui.moveTo(x, y, duration=0.5, tween=pyautogui.easeInOutQuad)
+    
+    # 2. Wait a tiny bit to settle
     time.sleep(0.1)
     
-    # Double check position and force it again if needed
-    if mouse.position != (x, y):
-        print("Re-adjusting position...")
-        mouse.position = (x, y)
-        time.sleep(0.1)
-
-    # Click with pynput
+    # 3. Click using pynput (Hardware level simulation)
+    # Ensure pynput knows where we are
+    mouse.position = (x, y)
+    time.sleep(0.05)
+    
+    print("Clicking...")
     mouse.press(Button.left)
-    time.sleep(0.2) # Hold longer
+    time.sleep(0.2) # Hold click for 200ms
     mouse.release(Button.left)
     time.sleep(0.1)
 
